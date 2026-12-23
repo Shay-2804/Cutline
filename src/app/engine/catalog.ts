@@ -108,9 +108,9 @@ export const MODELS: ModelSpec[] = [
     verified: true,
   },
   {
-    id: "google-gemini-4-argon",
+    id: "google-gemini-4-carbon",
     provider: "google",
-    name: "Gemini 4 Argon",
+    name: "Gemini 4 Carbon",
     size: "flagship",
     inputPerM: 4,
     outputPerM: 20,
@@ -119,7 +119,7 @@ export const MODELS: ModelSpec[] = [
     batchDiscount: 0.5,
     batchStacksWithCache: true,
     tiers: FLAGSHIP,
-    verified: false,
+    verified: true,
   },
   {
     id: "google-gemini-3-8-flash",
