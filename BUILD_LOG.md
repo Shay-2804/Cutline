@@ -1,4 +1,4 @@
-## Day 1 — 2026-12-22
+## Day 1 - 2026-12-22
 **Hours worked:** Three Hours 
 
 ## Shipped today : Scaffolded the Next.js app with TypeScript and Tailwind.
@@ -19,3 +19,43 @@
 ## Tomorrow: Build the cost engine 
 - typed model catalog for six providers
 - the lever pipeline (downgrade or routing, then caching, batch, commitment) and at least eight tests. 
+
+
+
+## Day 2 - 2026-12-23
+
+**Hours worked:** Five Hours
+
+## Shipped today: Built the cost engine and its test suite.
+
+- Created a typed model catalog in `engine/catalog.ts` covering six providers: OpenAI, Anthropic, Google, Mistral, DeepSeek and Groq.
+- Added model specifications with input/output pricing, caching rates, batch discounts, model sizes and task-specific quality tiers.
+- Implemented `levers.ts` with the cost calculation pipeline, including caching, batch processing, routing and committed-capacity discounts.
+- Built `analyze.ts` to calculate current costs, optimized costs, monthly and annual savings, and savings breakdowns by lever.
+- Added model ranking functionality to recommend eligible models based on task type and quality requirements.
+- Wrote `engine.test.ts` with 12 test cases covering cost calculations, caching, batch discounts, lever ordering, quality requirements, savings calculations and workload aggregation.
+- Created `PRICING_SOURCES.md` documenting model pricing and official provider sources.
+
+## Learned:
+
+- How to calculate LLM API costs using input and output tokens per million tokens.
+- How different cost optimization levers work and how their savings can be calculated without double-counting.
+- How to structure a typed model catalog using TypeScript interfaces and task-specific quality tiers.
+- How caching and batch processing affect token costs and how to account for their interaction.
+- Learned the difference between `git pull` and `git pull --rebase`, and how rebasing integrates remote commits while preserving local commits.
+
+## Stuck on:
+
+- Updated `BUILD_LOG.md` directly on GitHub and committed the changes.
+- When I subsequently tried pushing my local changes to `PRICING_SOURCES.md`, Git rejected the push because the remote repository contained commits that my local branch didn't have.
+- Initially didn't understand why Git was rejecting the push or how to synchronize the two branches.
+- Learned that `git pull --rebase origin main` fetches remote changes and reapplies local commits on top of them.
+- Also encountered an unstaged changes error during the rebase, which taught me to check `git status` and commit or stash local changes before rebasing.
+
+## Tomorrow: Form and AI intake
+
+- Build a multi-line workload form with `localStorage` persistence.
+- Implement `/api/intake` with Zod-validated JSON output, timeout handling and fallback behaviour.
+- Add a review step that clearly marks inferred values so users can verify them.
+- Create `PROMPTS.md` to preserve every prompt version, including prompts that failed.
+- Write tests for LLM output validation.
