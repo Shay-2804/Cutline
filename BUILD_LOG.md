@@ -59,3 +59,33 @@
 - Add a review step that clearly marks inferred values so users can verify them.
 - Create `PROMPTS.md` to preserve every prompt version, including prompts that failed.
 - Write tests for LLM output validation.
+
+
+## Day 3 - 2026-12-24
+
+**Hours worked:** Five Hours
+
+## Shipped today: Form and AI intake.
+
+- Zod schemas for workload lines and for the LLM's intake output, with a tidy step that nulls unknown model ids and removes false "inferred" flags.
+- A server-side /api/intake route with a 1,500-character input limit, a 12-second timeout, no retries, and a manual-form fallback for every failure.
+- A Postgres function that reserves LLM budget under an advisory lock, with a per-IP hourly limit and a daily spend cap clamped below $5 in code.
+- The workload form with several lines, localStorage persistence that survives reloads and blocked storage, and an "Estimated" badge on values the AI inferred.
+- About 20 tests covering intake validation and draft checking.
+
+## Learned:
+
+- A concurrency-safe spend cap has to live in the database, because checking and updating in application code lets two simultaneous requests both pass.
+- Row level security only helps if the function permissions are also set deliberately, so the budget function is granted to the service role only. Gemini wants the bare model id in the request URL, and the AI Studio interface does not show it plainly.
+- I had to research two things I had not done before: how to make the budget reservation atomic in Postgres, and how to persist form state without hydration errors, using useSyncExternalStore.
+
+## Stuck on:
+
+- Three things.
+- First, I used the wrong Supabase key, so the budget check failed until I switched to the service role key. The function also had no execute grant for that role, which gave a permission denied error until I added it.
+- Second, the model name. I first set LLM_MODEL to just "Gemini", which Google rejected as an invalid model format. AI Studio does not state the model id clearly, so I had to look up a valid one myself.
+- Third, none of these showed on the page. The route only said AI intake was off until I added server logging and read the terminal.
+
+## Tomorrow: Results page
+
+- with the headline numbers, per-line breakdown and top three model options, the lever chart, saving reports to Supabase, and the public shareable URL with an Open Graph image.
