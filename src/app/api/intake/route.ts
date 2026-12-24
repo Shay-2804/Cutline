@@ -76,7 +76,13 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!llmConfigured() || !guardConfigured()) return fallback("unavailable");
+   if (!llmConfigured() || !guardConfigured()) {
+    console.error("intake unavailable:", {
+      llm: llmConfigured(),
+      guard: guardConfigured(),
+    });
+    return fallback("unavailable");
+  }
 
   const reservation = await reserveBudget(
     hashIp(clientIp(request.headers)),

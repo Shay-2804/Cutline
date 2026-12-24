@@ -49,9 +49,11 @@ export async function reserveBudget(
   ipHash: string,
   cost: number,
 ): Promise<Reservation> {
-  const db = getClient();
-  if (!db) return { allowed: false, reason: "unavailable" };
-
+    const db = getClient();
+  if (!db) {
+    console.error("budget check failed: supabase client not configured");
+    return { allowed: false, reason: "unavailable" };
+  }
   const { data, error } = await db.rpc("reserve_llm_budget", {
     p_ip_hash: ipHash,
     p_cost: cost,
@@ -59,7 +61,11 @@ export async function reserveBudget(
     p_ip_limit: ipLimit(),
   });
 
-  if (error || !Array.isArray(data) || data.length === 0) {
+    if (error || !Array.isArray(data) || data.length === 0) {
+    console.error(
+      "budget check failed:",
+      error?.message ?? "empty response from reserve_llm_budget",
+    );
     return { allowed: false, reason: "unavailable" };
   }
 
