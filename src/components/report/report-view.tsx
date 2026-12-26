@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReportData } from "@/app/engine/report";
 import { formatUsd } from "@/app/lib/format";
-import { reportUrl } from "@/app/lib/site";
+import { siteUrl } from "@/app/lib/site";
 import { Assumptions } from "./assumptions";
 import { Headline } from "./headline";
 import { LeverChart } from "./lever-chart";
@@ -74,7 +74,7 @@ export function ReportView({ id, data, createdAt }: ReportViewProps) {
             Anyone with the link sees the models, volumes and savings. No email
             or company name is ever shown. Created {created}.
           </p>
-          <ShareBar url={reportUrl(id)} text={shareText} />
+          <ShareBar path={`/r/${id}`} serverOrigin={siteUrl()} text={shareText} />
         </section>
       </main>
     </div>

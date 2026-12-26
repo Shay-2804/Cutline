@@ -1,13 +1,24 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
 
 interface ShareBarProps {
-  url: string;
+  path: string;
+  serverOrigin: string;
   text: string;
 }
 
-export function ShareBar({ url, text }: ShareBarProps) {
+function subscribe() {
+  return () => undefined;
+}
+
+export function ShareBar({ path, serverOrigin, text }: ShareBarProps) {
+  const origin = useSyncExternalStore(
+    subscribe,
+    () => window.location.origin,
+    () => serverOrigin,
+  );
+  const url = `${origin}${path}`;
   const [copied, setCopied] = useState(false);
   const inputId = useId();
   const tweet = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
