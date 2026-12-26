@@ -89,3 +89,35 @@
 ## Tomorrow: Results page
 
 - with the headline numbers, per-line breakdown and top three model options, the lever chart, saving reports to Supabase, and the public shareable URL with an Open Graph image.
+
+
+
+## Day 4 - 2026-12-26
+
+**Hours worked:** Six Hours
+
+## Shipped today: The results flow end to end.
+
+- A reports table in Supabase and a /api/report route that validates the workload, recomputes everything on the server and saves a snapshot, so a client can never submit its own savings figure.
+- A public report page at /r/<id> with the headline savings, a lever waterfall chart drawn as accessible SVG, a per-line breakdown with a one-sentence reason, the top three model options with their trade-offs, and an assumptions panel.
+- An honest low-savings state that says "already running lean" instead of inventing a number.
+- A dynamic Open Graph image and Twitter card for each report.
+- The calculate button now saves the report and opens its link. More tests for the report builder, the chart data and the report ids. First deployment to Vercel.
+
+## Learned:
+
+- Public report data must be separated from private columns in the query itself, so the public page selects only id, date and result and never touches email or company fields.
+- Free-text line names can leak a company name, so public lines are named from the task and model instead. Cache Components mode in Next.js rejects pages that read a database on every request, and a config option added to silence one warning caused a build failure on a different route, so I went back to the default config.
+- Vercel builds only what is in git, so a build can fail on files that exist locally. NEXT_PUBLIC variables are baked in at build time, so changing one needs a redeploy.
+
+## Stuck on:
+
+- Several things.
+- The calculate button returned a 503 until I read the server logs to find the real cause.
+- A warning about uncached data on the report page, which turned into a failed production build on /r/[id].
+- A next.config file with Cache Components and a Turbopack CSS rule that I removed.
+- The Vercel build failing with missing modules for the store and the form components: an earlier git add had listed a wrong path, so git skipped the whole commit and those files were never pushed, and I also had some files in src/app/lib instead of src/lib. I found it by comparing git ls-files with what was on disk, then confirmed the fix by building a clean clone.
+
+## Tomorrow: Results page
+
+- Email capture after the results, a transactional email with the report link, rate limiting on the lead form, and the price-drop signup for low-savings reports. Then fix any Lighthouse issues on the live URL.
