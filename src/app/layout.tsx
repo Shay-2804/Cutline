@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/app/lib/site";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -15,6 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: "Cutline: see what your LLM bill could be",
   description:
     "Describe your LLM workload and get an honest, line-by-line estimate of what you could save.",
