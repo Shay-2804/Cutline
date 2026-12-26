@@ -31,7 +31,20 @@ export async function generateMetadata({
     title,
     description,
     robots: { index: false, follow: false },
-    openGraph: { title, description, type: "website" },
+        openGraph: {
+      siteName: "Cutline",
+      title,
+      description,
+      type: "website",
+      images: [
+        {
+          url: `/r/${id}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: "Cutline LLM cost report",
+        },
+      ],
+    },
     twitter: {
       card: "summary_large_image",
       title,

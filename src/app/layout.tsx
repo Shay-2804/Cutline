@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   title: "Cutline: see what your LLM bill could be",
   description:
     "Describe your LLM workload and get an honest, line-by-line estimate of what you could save.",
+  openGraph: {
+    siteName: "Cutline",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
