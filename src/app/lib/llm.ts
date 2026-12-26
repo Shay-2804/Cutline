@@ -79,8 +79,23 @@ export async function generateJson(
     throw new LlmError("upstream", "LLM request failed");
   }
 
-  if (!response.ok) {
-    throw new LlmError("upstream", `LLM responded with ${response.status}`);
+   if (!response.ok) {
+    let reason = "";
+    try {
+      const body = (await response.json()) as {
+        error?: { message?: string; status?: string };
+      };
+      reason = [body.error?.status, body.error?.message]
+        .filter(Boolean)
+        .join(": ")
+        .slice(0, 300);
+    } catch {
+      reason = "unreadable error body";
+    }
+    throw new LlmError(
+      "upstream",
+      `LLM responded with ${response.status}${reason ? ` (${reason})` : ""}`,
+    );
   }
 
   let data: GeminiResponse;
