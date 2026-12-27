@@ -121,3 +121,37 @@
 ## Tomorrow: Results page
 
 - Email capture after the results, a transactional email with the report link, rate limiting on the lead form, and the price-drop signup for low-savings reports. Then fix any Lighthouse issues on the live URL.
+
+
+## Day 5 - 2026-12-27
+**Hours worked:** Four Hours
+
+## Shipped today: Got the app deployed on Vercel.
+
+- Fixed the report save flow, the production build and the share link.
+- Report pages now render on demand with the default Next.js config. The share box builds its link from the visitor's own address instead of a build-time variable.
+- The link preview card now shows the product name, after I checked that the share image and Open Graph tags were reaching the crawler. 
+- Email capture on the report page: a form whose button changes by savings band (email me the report, request a call, or tell me when prices drop), a /api/lead route, and a transactional email through Resend. 
+- Abuse protection on the lead form: a hidden honeypot, 5 sign-ups per IP per hour, 3 per address per day, an 80-a-day total cap and one email per report, all enforced by one Postgres function under an advisory lock. 
+- Tests for lead validation and email content. 
+- The required documents: pricing sources, model tiers, prompts, tests, architecture, landing copy, go-to-market, unit economics, metrics, retro and README. Screenshots.
+
+
+## Learned:
+- A 503 from an API route hides its cause from the browser, so the answer is in the server terminal and the route has to log it. 
+- Vercel builds only what is committed, so a build can fail on files that exist locally. A single wrong path in a git add makes git stage nothing, so a whole commit can silently not happen.
+- A NEXT_PUBLIC variable is baked in at build time, so changing it needs a redeploy. 
+- Next.js Cache Components rejects pages that read a database on every request.
+- Next.js replaces a page's openGraph object instead of merging it with the layout's, so the site name had to be set in both places. 
+- A shared test sender in an email service only delivers to the account owner, and every provider restricts senders this way to stop abuse, so real delivery needs a verified domain. An email address field can be used to spam a third party, so the limits have to be per address as well as per IP, and the email body contains no text the visitor typed.
+
+## Stuck on: 
+- The calculate button returned a 503 until I read the terminal for the real error.
+- A warning about uncached data on the report page turned into a failed production build on /r/[id], and my next.config had Cache Components, partial prefetching and a Turbopack CSS rule that I removed. 
+- The Vercel build failed on missing store and form component modules because an earlier commit never happened, and some files sat in src/app/lib instead of src/lib. 
+- The copied report link showed localhost, so I changed the share box to use the address the visitor is actually on.
+- The preview card did not appear until I checked the public page, the image URL and the deployment settings. 
+- A TypeScript error in the lead route came from my earlier rewrite of site.ts, which dropped the reportUrl helper. I could only send test emails to my own address because I had not verified a sending domain. 
+
+## Tomorrow: 
+- Submitted. If I continued, I would verify a sending domain, add benchmark links for every model tier and re-run saved reports when prices change.
