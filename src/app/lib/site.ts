@@ -9,3 +9,6 @@ export function siteUrl(): string {
   if (!raw) return "http://localhost:3000";
   return withProtocol(raw).replace(/\/$/, "");
 }
+export function reportUrl(id: string): string {
+  return `${siteUrl()}/r/${id}`;
+}
