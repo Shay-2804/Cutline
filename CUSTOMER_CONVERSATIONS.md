@@ -4,7 +4,7 @@ I managed to talk with two customers only and the details are listed below.
 
 
 
-## 1. <Shubham>, <Full-stack-Developer>
+## 1. Shubham, Full stack Developer
 - Approximate monthly LLM spend: $180-250
 - Date and length: 24-12-26, 10 minutes
 
@@ -31,7 +31,7 @@ I managed to talk with two customers only and the details are listed below.
 - Show the reasoning behind every model recommendation and make quality trade-offs visible.
 
 
-## 2. <Sandeep>, <The-Technical-Founder>
+## 2. Sandeep, The Technical Founder
 - Approximate monthly LLM spend: $700-900
 - Date and length: 24-12-26, 10 minutes
 
