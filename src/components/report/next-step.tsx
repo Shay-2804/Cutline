@@ -1,7 +1,13 @@
 import type { ReportData } from "@/app/engine/report";
 import { formatUsd } from "@/app/lib/format";
+import { LeadForm } from "./lead-form";
 
-export function NextStep({ data }: { data: ReportData }) {
+interface NextStepProps {
+  data: ReportData;
+  reportId: string;
+}
+
+export function NextStep({ data, reportId }: NextStepProps) {
   const high = data.band === "high";
   const low = data.band === "low";
 
@@ -21,12 +27,13 @@ export function NextStep({ data }: { data: ReportData }) {
     <section
       id="save"
       aria-labelledby="next-heading"
-      className="rounded-2xl border border-sand bg-paper p-6 sm:p-10"
+      className="relative rounded-2xl border border-sand bg-paper p-6 sm:p-10"
     >
       <h2 id="next-heading" className="font-display text-3xl">
         {heading}
       </h2>
       <p className="mt-3 max-w-2xl text-pretty text-muted">{body}</p>
+      <LeadForm reportId={reportId} band={data.band} />
     </section>
   );
 }

@@ -63,7 +63,7 @@ export function ReportView({ id, data, createdAt }: ReportViewProps) {
         </section>
 
         <LineBreakdown data={data} />
-        <NextStep data={data} />
+        <NextStep data={data} reportId={id} />
         <Assumptions data={data} />
 
         <section aria-labelledby="share-heading" className="border-t border-sand pt-10">
