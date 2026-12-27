@@ -85,3 +85,66 @@ export async function getPublicReport(
   }
   return { id: data.id as string, createdAt: data.created_at as string, data: result };
 }
+
+const LEAD_IP_PER_HOUR = 5;
+const LEAD_EMAIL_PER_DAY = 3;
+const LEAD_DAILY_CAP = 80;
+
+const LEAD_REASONS = [
+  "not_found",
+  "already_saved",
+  "ip_limit",
+  "email_limit",
+  "daily_cap",
+] as const;
+
+export type LeadFailure = (typeof LEAD_REASONS)[number] | "unavailable";
+export type LeadOutcome = { ok: true } | { ok: false; reason: LeadFailure };
+
+export interface LeadRecord {
+  reportId: string;
+  email: string;
+  company: string | null;
+  role: string | null;
+  spendBand: string | null;
+  intent: string;
+  ipHash: string;
+}
+
+export async function captureLead(lead: LeadRecord): Promise<LeadOutcome> {
+  const db = client();
+  if (!db) return { ok: false, reason: "unavailable" };
+
+  const { data, error } = await db.rpc("capture_lead", {
+    p_report_id: lead.reportId,
+    p_email: lead.email,
+    p_company: lead.company ?? "",
+    p_role: lead.role ?? "",
+    p_band: lead.spendBand ?? "",
+    p_intent: lead.intent,
+    p_ip_hash: lead.ipHash,
+    p_ip_limit: LEAD_IP_PER_HOUR,
+    p_email_limit: LEAD_EMAIL_PER_DAY,
+    p_daily_cap: LEAD_DAILY_CAP,
+  });
+
+  if (error || !Array.isArray(data) || data.length === 0) {
+    console.error("lead capture failed:", error?.message ?? "empty response");
+    return { ok: false, reason: "unavailable" };
+  }
+
+  const row = data[0] as { allowed: boolean; reason: string };
+  if (row.allowed) return { ok: true };
+
+  const known = LEAD_REASONS.find((reason) => reason === row.reason);
+  return { ok: false, reason: known ?? "unavailable" };
+}
+
+export async function markEmailed(reportId: string): Promise<void> {
+  const db = client();
+  if (!db) return;
+  await db
+    .from("reports")
+    .update({ emailed_at: new Date().toISOString() })
+    .eq("id", reportId);
+}
