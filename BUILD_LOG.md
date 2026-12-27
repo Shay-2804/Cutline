@@ -91,8 +91,17 @@
 - with the headline numbers, per-line breakdown and top three model options, the lever chart, saving reports to Supabase, and the public shareable URL with an Open Graph image.
 
 
+## Day 4 - 2026-12-25
 
-## Day 4 - 2026-12-26
+**Hours worked:** Half Hour
+
+## Shipped today: Pushed the BUILD_LOG for Day 3
+
+## Tomorrow: Continue with Result Page
+
+
+
+## Day 5 - 2026-12-26
 
 **Hours worked:** Six Hours
 
@@ -123,7 +132,7 @@
 - Email capture after the results, a transactional email with the report link, rate limiting on the lead form, and the price-drop signup for low-savings reports. Then fix any Lighthouse issues on the live URL.
 
 
-## Day 5 - 2026-12-27
+## Day 6 - 2026-12-27
 **Hours worked:** Four Hours
 
 ## Shipped today: Got the app deployed on Vercel.
